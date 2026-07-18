@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>apply leave</title>
+    <link rel="stylesheet" href="{% static 'css/apply_leave.css' %}">
+</head>
+
+<body>
+    <div class="leave-container">
+        <h2>Apply Leave</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Leave Type</label>
+            <select name="leave_type" required>
+                <option value="">Select</option>
+                <option>Casual Leave</option>
+                <option>Emergency Leave</option>
+                <option>Sick Leave</option>
+            </select>
+
+            <label>Start Date</label>
+            <input type="date" name="start" required>
+
+            <label>End Date</label>
+            <input type="date" name="end" required>
+
+            <label>Reason</label>
+            <textarea name="reason" required></textarea>
+
+            <button type="submit">Submit Leave</button>
+        </form>
+    </div>
+</body>
+
+</html>

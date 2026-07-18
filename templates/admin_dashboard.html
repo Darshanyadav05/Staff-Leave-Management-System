@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/admin_dashboard.css' %}?v=12345">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+
+
+
+</head>
+
+<body>
+
+
+    <div class="parent">
+
+        <div class="leftnav">
+            <img src="{% static 'image/logo1.png' %}" alt="">
+            <p><span class="material-symbols-outlined">
+                    home
+                </span><a href="{% url 'admin_dashboard' %}"> dashboard</a></p>
+
+            <p><span class="material-symbols-outlined">
+                    assignment
+                </span><a href="{% url 'view_leaves' %}"> leave request</a></p>
+            <p><span class="material-symbols-outlined">
+                    group
+                </span><a href="{% url 'manage_staff' %}"> staff management</a></p>
+            <p><span class="material-symbols-outlined">
+                    bar_chart
+                </span> <a href="#">reports</a></p>
+
+
+
+            <p id="logout"><span class="material-symbols-outlined">
+                    exit_to_app
+                </span><a href="{% url 'logout_view' %}">logout</a></p>
+        </div>
+
+
+        <!-- rightnav -->
+        <div class="rightnav">
+            <nav>
+                <span class="material-symbols-outlined">
+                    notifications
+                </span>
+                <img src="{% static 'image/admin.jpeg' %}" alt="">
+                <h3>admin {{request.user.username}}
+                </h3>
+                <!-- <p>administrator</p> -->
+            </nav>
+
+            <div class="welcome">
+                <h1>welcome back, admin {{request.user.username}}! 👋</h1>
+                <p>monitor leave requests, manage staff and <br> track workforce availability efficiently.</p>
+            </div>
+
+            <div class="cards">
+                <div class="card1">
+                    <h2><span class="material-symbols-outlined">group</span></h2>
+                    <div class="c1">
+                        <p>total staff</p>
+                        <h3>{{total_staff}}</h3>
+                        <h5>registered staff</h5>
+                    </div>
+                </div>
+
+                <div class="card2">
+                    <h2><span class="material-symbols-outlined">assignment</span></h2>
+                    <div class="c1">
+                        <p>leave request</p>
+                        <h3>{{total_leaves}}</h3>
+                        <h5>total requests</h5>
+                    </div>
+                </div>
+
+                <div class="card3">
+                    <h2><span class="material-symbols-outlined">check_circle
+                        </span></h2>
+                    <div class="c1">
+                        <p>approved</p>
+                        <h3>{{approved_leaves}}</h3>
+                        <h5>approved leaves</h5>
+                    </div>
+                </div>
+
+                <div class="card4">
+                    <h2><span class="material-symbols-outlined">hourglass_bottom
+                        </span></h2>
+                    <div class="c1">
+                        <p>pending</p>
+                        <h3>{{pending_leaves}}</h3>
+                        <h5>pending requests</h5>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart">
+                <div class="recentrequest">
+                    <div class="header">
+                        <h3>recent leave requests</h3>
+                        <a href="{% url 'view_leaves' %}">view all</a>
+                    </div>
+
+                    <table>
+                        <tr>
+                            <th>employee</th>
+                            <th>leave type</th>
+                            <th>from</th>
+                            <th>to</th>
+                            <th>status</th>
+                        </tr>
+                        {% for i in recent_requests %}
+                        <tr>
+                            <td>{{i.user.username}}</td>
+                            <td>{{i.leave_type}}</td>
+                            <td>{{i.start_date}}</td>
+                            <td>{{i.end_date}}</td>
+                            <td>
+                                {% if i.status == 'Approved'%}
+                                <span class="approved">{{ i.status }}</span>
+                                {% elif i.status == 'Pending' %}
+                                <span class="pending">{{ i.status }}</span>
+                                {% else %}
+                                <span class="rejected">{{ i.status }}</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </table>
+                </div>
+
+                <!-- circle chart -->
+                <div class="month-chart">
+
+                    <h3 class="chart-title">Leave Requests This Month</h3>
+
+                    <div class="chart-content">
+                        <div class="chart-box">
+                            <canvas id="leaveChart"></canvas>
+                        </div>
+
+                        <div class="chart-info">
+                            <p><span class="green"></span> Approved {{approved_month}} ({{approved_percent}}%)</p>
+
+                            <p><span class="orange"></span> Pending {{pending_month}} ({{pending_percent}}%)</p>
+
+                            <p><span class="red"></span> Rejected {{rejected_month}} ({{rejected_percent}}%)</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <div class="status">
+
+                <div class="childstaff">
+                    <div class="staff">
+                        <h4>staff overview</h4>
+                        <p><span class="material-symbols-outlined">group
+                        </span></p>
+                        <button>view all staff</button>
+                    </div>
+
+                    <div class="active">
+                        <p>active staff</p>
+                        <p>on leave</p>
+                        <p>inactive</p>
+                    </div>
+                </div>
+
+
+
+                <div class="quickactions">
+                    <h4>quick actions</h4>
+                    <div class="action">
+                        <div class="act1">
+                            <p><span class="material-symbols-outlined">
+                                    person_add
+                                </span></p>
+                            <a href="{% url 'add_staff' %}">add staff</a>
+                        </div>
+
+                        <div class="act2">
+                            <p><span class="material-symbols-outlined">
+                                    assignment
+                                </span></p>
+                            <a href="{% url 'view_leaves' %}">view requests</a>
+                        </div>
+
+                        <div class="act3">
+                            <p><span class="material-symbols-outlined">group
+                                </span></p>
+                            <a href="{% url 'manage_staff' %}">manage staff</a>
+                        </div>
+
+                        <div class="act4">
+                            <p><span class="material-symbols-outlined">
+                                    bar_chart
+                                </span></p>
+                            <p>generate report</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+        </div>
+    </div>
+    <footer><p>©2026 staffleavepro. all rights reserved.</h1></footer>
+    <script>
+        const totalMonth = Number("{{ total_month }}");
+        const approvedMonth = Number("{{ approved_month }}");
+        const pendingMonth = Number("{{ pending_month }}");
+        const rejectedMonth = Number("{{ rejected_month }}");
+    </script>
+    <script src="{% static 'js/admin_dashboard.js' %}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{% static 'js/chart.js' %}"></script>
+</body>
+
+</html>

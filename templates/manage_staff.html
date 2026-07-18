@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>manage staff</title>
+    <link rel="stylesheet" href="{% static 'css/manage_staff.css' %}?v=123">
+</head>
+
+<body>
+    <div class="parent">
+        <div class="child">
+            <h2>manage staff</h2>
+
+            <table border="2px">
+                <tr>
+                    <th>ID</th>
+                    <th>username</th>
+                    <th>actions</th>
+                </tr>
+                {% for i in staff_list %}
+                <tr>
+                    <td>{{i.id}}</td>
+                    <td>{{i.username}}</td>
+                    <td><button id="edit"><a href="/edit_staff/{{i.id}}">edit</a></button>
+                        <button id="delete"><a href="{% url 'delete_staff' i.id %}" onclick="return confirm('are you sure ?')">delete</a></button>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td>no staff found</td>
+                </tr>
+                {% endfor %}
+            </table>
+            <br>
+            <a href="{% url 'admin_dashboard' %}">back to dashboard</a>
+        </div>
+    </div>
+</body>
+
+</html>

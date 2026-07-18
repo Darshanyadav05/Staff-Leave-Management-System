@@ -1,0 +1,76 @@
+*{
+    padding: 0%;
+    margin: 0%;
+}
+
+body{
+        background-color: rgb(237, 237, 246);
+
+}
+
+
+.parent{
+    display: flex;
+    justify-content: center;
+    padding-top: 50px;
+}
+
+.child{
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+
+
+
+.child h2{
+    text-transform: capitalize;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: rgb(60, 66, 175);
+}
+
+table{
+    border-collapse: collapse;
+    height: 300px;
+    width: 700px;
+    background-color: white;
+    border: none;
+
+}
+
+table th, td{
+    text-transform: capitalize;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+table th{
+    color: rgb(60, 66, 175);
+}
+.child a{
+    text-decoration: none;
+    text-transform: capitalize;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: black;
+    font-weight: bold;
+}
+
+.child button{
+    padding: 5px 10px;
+    border-radius: 5px;
+    text-transform: capitalize;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+#edit{
+    background-color: rgb(213, 213, 83);
+}
+
+#delete{
+    background-color: rgb(247, 84, 84);
+}
+

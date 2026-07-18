@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>view leaves</title>
+    <link rel="stylesheet" href="{% static 'css/view_leaves.css' %}?v=123">
+
+</head>
+
+<body>
+    <div class="parentview">
+        <h2>staff leave requests</h2>
+        <div class="viewtable">
+            <table>
+                <tr>
+                    <th>staff name</th>
+                    <th>leave type</th>
+                    <th>start date</th>
+                    <th>end date</th>
+                    <th>reason</th>
+                    <th>status</th>
+                    <th>action</th>
+                </tr>
+
+                {% for i in leaves %}
+                <tr>
+                    <td>{{i.user.username}}</td>
+                    <td>{{i.leave_type}}</td>
+                    <td>{{i.start_date}}</td>
+                    <td>{{i.end_date}}</td>
+                    <td>{{i.reason}}</td>
+                    <td>{{i.status}}</td>
+                    <td>
+                        {% if i.status == 'Pending' %}
+                        <button id="approve"><a  href="{% url 'approve_leaves' i.id %}">approve</a></button>
+                        <button id="reject"><a  href="{% url 'reject_leaves' i.id %}">reject</a></button>
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td>no leave requests found</td>
+
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+        <a href="{% url 'admin_dashboard' %}">back to admin dashboard</a>
+    </div>
+</body>
+
+</html>

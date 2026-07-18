@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/register.css' %}">
+</head>
+
+<body>
+
+    <div class="parent">
+        <div class="child">
+            <form action="" method="POSt">
+                {% csrf_token %}
+                <h2>registration form</h2>
+                <div><label for="">username</label>
+                <input type="text" name="username" required></div>
+
+                <div><label for="">password</label>
+                <input type="text" name="password" required></div>
+
+                <select name="role" id="">
+                    <option value="" selected disabled>select role</option>
+                    <option value="admin">admin</option>
+                    <option value="staff">staff</option>
+                </select>
+                <p>admin can manage staff and apporve leave requests.</p>
+                <button type="submit">register</button>
+            </form>
+            <p>already have an account? <a href="{% url 'login' %}">Login</a></p>
+            <p><a href="{% url 'home' %}">back to home</a></p>
+        </div>
+    </div>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11">
+    </script>
+    {% if messages %}
+    {% for message in messages %}
+    <script>
+        Swal.fire({
+            icon: "{{message.tags}}",
+            title: "{{message}}",
+            confirmButtonColor: "#330bd2"
+        });
+    </script>
+    {% endfor %}
+    {% endif %}
+
+</body>
+
+</html>

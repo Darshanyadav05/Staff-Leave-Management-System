@@ -1,0 +1,108 @@
+<!doctype html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Staff Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/staff_dashboard.css' %}?v=12" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+</head>
+
+<body>
+    <div class="parent">
+        <div class="leftnav">
+            <img src="{% static 'image/logo1.png' %}" alt="" />
+            <p>
+                <span class="material-symbols-outlined"> home </span><a href="{% url 'staff_dashboard' %}">
+                    dashboard</a>
+            </p>
+
+            <p>
+                <span class="material-symbols-outlined"> note_add </span><a href="{% url 'apply_leave' %}"> apply leave</a>
+            </p>
+            <p>
+                <span class="material-symbols-outlined"> toc </span><a href="{% url 'my_leaves' %}"> my leave
+                    requests</a>
+            </p>
+            <p>
+                <span class="material-symbols-outlined"> person </span>
+                <a href="#">profile</a>
+            </p>
+
+            <p>
+                <span class="material-symbols-outlined"> lock </span>
+                <a href="#">change password</a>
+            </p>
+
+            <p id="logout">
+                <span class="material-symbols-outlined"> exit_to_app </span><a href="{% url 'logout_view' %}">logout</a>
+            </p>
+        </div>
+
+
+        <!-- rightnav -->
+
+        <div class="rightnav">
+            <nav>
+                <span class="material-symbols-outlined">
+                    notifications
+                </span>
+                <img src="{% static 'image/profileicon.png' %}" alt="img loading..">
+                <h3>hello, {{request.user.username}}
+                </h3>
+                <!-- <p>administrator</p> -->
+            </nav>
+
+            <div class="welcome">
+                <h1>welcome back, {{request.user.username}}! 👋</h1>
+                <p>here's your leave overview and profile summary.</p>
+            </div>
+
+            <div class="cards">
+                <div class="card1">
+                    <h2><span class="material-symbols-outlined">docs</span></h2>
+                    <div class="c1">
+                        <p>total leaves</p>
+                        <h3>{{total_leaves}}</h3>
+                        <h5>this year</h5>
+                    </div>
+                </div>
+
+                <div class="card3">
+                    <h2><span class="material-symbols-outlined">check_circle
+                        </span></h2>
+                    <div class="c1">
+                        <p>approved</p>
+                        <h3>{{approved_leaves}}</h3>
+                        <h5>approved leaves</h5>
+                    </div>
+                </div>
+                <div class="card4">
+                    <h2><span class="material-symbols-outlined">hourglass_bottom
+                        </span></h2>
+                    <div class="c1">
+                        <p>pending</p>
+                        <h3>{{pending_leaves}}</h3>
+                        <h5>pending leaves</h5>
+                    </div>
+                </div>
+
+                <div class="card2">
+                    <h2><span class="material-symbols-outlined">x_circle</span></h2>
+                    <div class="c1">
+                        <p>rejected</p>
+                        <h3>{{rejected_leaves}}</h3>
+                        <h5>leaves</h5>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+
+
+
+<body>
+
+    <div class="parent">
+
+        <div class="child">
+            <h2>login</h2>
+            <form method="POST">
+                {% csrf_token %}
+                <div><label>name</label>
+                    <input type="text" name="username" required placeholder="username">
+
+
+                </div>
+                <div><label>password</label>
+                    <input type="password" name="password" required placeholder="password">
+                </div>
+                <button type="submit">login</button>
+            </form>
+            <p>don't have an account ? <a href="{% url 'register' %}">register</a></p>
+            <p><a href="{% url 'home' %}">back to home</a></p>
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11">
+    </script>
+    {% if messages %}
+    {% for message in messages %}
+    <script>
+        Swal.fire({
+            icon: "{{message.tags}}",
+            title: "{{message}}",
+            confirmButtonColor: "#330bd2"
+        });
+    </script>
+    {% endfor %}
+    {% endif %}
+</body>
+
+</html>
