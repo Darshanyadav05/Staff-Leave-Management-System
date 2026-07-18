@@ -1,0 +1,86 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+    background-color: rgb(237, 237, 246);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.child{
+    width:380px;
+    background:#fff;
+    padding:35px;
+    border-radius:15px;
+}
+
+.child p{
+    text-align:center;
+    font-size:28px;
+    font-weight:600;
+    color:rgb(31, 82, 220);
+    margin-bottom:30px;
+    text-transform:capitalize;
+}
+
+form{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.innerchild{
+    display:flex;
+    flex-direction:column;
+}
+
+.innerchild label{
+    margin-bottom:8px;
+    font-size:15px;
+    font-weight:600;
+    text-transform:capitalize;
+    color:rgb(67, 66, 66);
+}
+
+.innerchild input{
+    padding:12px;
+    border:1px solid rgb(173, 171, 171);
+    border-radius:8px;
+    font-size:15px;
+}
+
+
+
+.child button{
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#2563eb;
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    text-transform:capitalize;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.child button:hover{
+    background:#1d4ed8;
+}
+
+.child a{
+    display:block;
+    text-align:center;
+    margin-top:18px;
+    text-decoration:none;
+    color:#2563eb;
+    font-weight:600;
+    transition:.3s;
+}
+

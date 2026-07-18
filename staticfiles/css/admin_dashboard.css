@@ -1,0 +1,537 @@
+*{
+    padding: 0%;
+    margin: 0%;
+    box-sizing: border-box;
+}
+
+/* leftnav */
+.parent{
+    display: flex;
+    
+}
+.leftnav{
+    width: 25%;
+    height: 100vh;
+    background-image: url('../image/admin_bag1.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+
+    
+.leftnav img{
+        height: 60px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+.leftnav a{
+        text-decoration: none;
+        font-size: 20px;
+        text-transform: capitalize;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: white;
+    }
+
+.leftnav{
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    padding-left: 25px;
+    padding-right: 25px;
+    gap: 20px;
+
+    
+}
+
+
+.leftnav span{
+    color: white;
+}
+
+#logout{
+    border-top: 1px solid rgb(182, 181, 181);
+    padding-top: 10px;
+}
+
+.leftnav p:hover{
+    background-color: #330bd2;
+    border-radius: 5px;
+}
+
+
+.leftnav p{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+}
+
+
+
+/* rightnav */
+
+.rightnav{
+    width: 100%;
+    background-color: rgb(237, 237, 246);
+}
+
+.rightnav nav{
+    background-color: #330bd2;
+    height: 60px;
+}
+
+nav img{
+    height: 40px;
+    border-radius: 50%;
+}
+
+nav{
+    display: flex;
+    justify-content: right;
+    align-items: center;
+    gap: 10px;
+    padding-right:15px;
+    color: white;
+}
+
+nav h3{
+    text-transform: capitalize;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: normal;
+}
+
+nav p{
+    font-size: 16px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.welcome{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-image: url('../image/admin_bag2.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    margin-top: 50px;
+
+
+    margin: 30px;
+    padding: 50px;
+
+    height: 150px;
+    border-radius: 20px;
+}
+
+.welcome h1{
+    text-transform: capitalize;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 23px;
+}
+
+.welcome p{
+    text-transform: capitalize;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 35px;
+}
+
+
+
+
+.cards{
+    display: flex;
+    height: 100px;
+    gap: 20px;
+    justify-content: space-evenly;
+}
+
+.card1, .card2, .card3, .card4{
+    width: 244px;
+    text-align: center;
+    align-items: center;
+    justify-content: left;
+    display: flex;
+    background-color: white;
+    border-radius: 7px;
+}
+
+.card1 span{
+    color: blue;
+    border-radius: 50%;
+    background-color: rgb(215, 231, 242);
+    padding: 20px;
+    margin: 0px 15px;
+}
+
+.c1 p{
+    text-transform: capitalize;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 20px;
+}
+.c1 h3{
+    font-size: 35px;
+}
+.c1 h5{
+    font-weight: normal;
+    font-size: 13px;
+    text-transform: capitalize;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+.card2 span{
+    color: rgb(124, 37, 158);
+    border-radius: 50%;
+    background-color: rgb(237, 221, 244);
+    padding: 20px;
+        margin: 0px 15px;
+
+}
+
+.card3 span{
+    color: green;
+    border-radius: 50%;
+    background-color: rgb(228, 251, 228);
+    padding: 20px;
+        margin: 0px 15px;
+
+}
+
+.card4 span{
+    color: orange;
+    border-radius: 50%;
+    background-color: rgb(243, 235, 222);
+    padding: 20px;
+        margin: 0px 15px;
+
+}
+
+.card1{
+    border-left: 5px solid rgb(24, 24, 215);
+    
+}
+
+.card1 h2{
+    text-transform: capitalize;
+    font-weight: normal;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+.card2{
+    border-left: 5px solid rgb(124, 37, 158);
+}
+
+.card2 h2{
+    text-transform: capitalize;
+    font-weight: normal;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+.card3{
+    border-left: 5px solid green;
+}
+
+.card3 h2{
+    text-transform: capitalize;
+    font-weight: normal;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.card4{
+    border-left: 5px solid orange;
+}
+
+.card4 h2{
+    text-transform: capitalize;
+    font-weight: normal;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+
+
+.childstaff{
+    display: flex;
+    background-color: white;
+    width: 450px;
+    height: 130px;
+    padding: 10px 20px;
+    border-radius: 10px;
+    align-items: center;
+    gap: 20px;
+}
+
+.staff{
+    border-right: 1px solid lightblue;
+    text-transform: capitalize;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding-right: 30px;
+    gap: 10px;
+    display: flex;
+    flex-direction: column;
+
+}
+
+.staff h2{
+    font-size: 17px;
+}
+
+.active{
+    padding-left: 10px;
+    text-transform: capitalize;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.active p{
+    font-size: 14px;
+    padding: 5px;
+}
+
+.staff span{
+    color: blue;
+    border-radius: 50%;
+    background-color: rgb(215, 231, 242);
+    padding: 10px;
+}
+
+.status{
+    /* margin: 30px 40px; */
+    display: flex;
+    justify-content: space-evenly;
+    gap: 35px;
+
+
+}
+
+.staff button{
+    border-radius: 5px;
+    padding: 3px;
+    text-transform: capitalize;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #330bd2;
+    border-color: #330bd2;
+    color: white;
+}
+
+/* .quickactions */
+.quickactions{
+    background-color: white;
+    /* height: 90px; */
+    border-radius: 10px;
+}
+
+
+
+.action{
+    display: flex;
+    /* background-color: white; */
+    width: 600px;
+    /* height: 110px; */
+    padding: 10px 20px;
+    border-radius: 10px;
+    align-items: center;
+    gap: 20px;
+    justify-content: space-evenly;
+}
+
+.act1, .act2, .act3, .act4{
+    background-color: rgb(237, 237, 246);
+    border-radius: 10px;
+    border: 1px solid rgb(211, 211, 243);
+    padding: 15px 20px;
+    text-align: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-transform: capitalize;
+    font-size: 13px;
+}
+
+.act1, .act3, .act2, .act4, a{
+    text-decoration: none;
+    color: black;
+}
+
+
+.act1 span{
+    color: #330bd2;
+    font-size: 30px;
+}
+
+.act2 span{
+    color: rgb(124, 37, 158);
+    font-size: 30px;
+}
+
+.act3 span{
+    color: green;
+    font-size: 30px;
+}
+
+.act4 span{
+    color: orange;
+    font-size: 30px;
+}
+
+
+
+.quickactions h4{
+    text-transform: capitalize;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding-left: 20px;
+    padding-top: 5px;
+}
+
+
+
+/* recent leave request */
+
+.recentrequest{
+    margin:30px 40px;
+    background:white;
+    border-radius:12px;
+    padding:20px;
+    /* width: 50%; */
+    height: 240px;
+}
+
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+    text-transform: capitalize;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.header a{
+    text-decoration:none;
+    color:#1e5eff;
+    font-weight:bold;
+}
+
+.recentrequest table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.recentrequest th,
+.recentrequest td{
+    padding:12px;
+    border-bottom:1px solid rgb(240, 237, 237);
+    text-align:left;
+    text-transform: capitalize;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 13px;
+}
+
+
+
+.approved{
+    background: rgb(222, 249, 222);
+    color:green;
+    padding:6px 14px;
+    border-radius:20px;
+}
+
+.pending{
+    background: rgb(253, 237, 209);
+    color:#b36b00;
+    padding:6px 14px;
+    border-radius:20px;
+}
+
+.rejected{
+    background: rgb(250, 209, 209);
+    color:red;
+    padding:6px 14px;
+    border-radius:20px;
+}
+
+
+/* chart */
+.chart{
+    display: flex;
+    width: 100%;
+}
+
+
+.month-chart{
+    background:#fff;
+    border-radius:12px;
+    padding:15px;
+    width:44%;
+    height:245px;
+    display:flex;
+    flex-direction:column;
+    margin-top: 30px;
+   
+}
+.month-chart h3{
+    font-size: 14px;
+}
+.chart-title{
+    font-size:22px;
+    font-family:'Segoe UI',sans-serif;
+    /* margin-bottom:15px; */
+}
+
+.chart-content{
+    display:flex;
+    justify-content:space-evenly;
+    align-items:center;
+    flex:1;
+}
+
+.chart-box{
+    width:220px;
+    height:220px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.chart-info{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#leaveChart{
+    width:220px;
+    height:220px;
+}
+
+.green,
+.orange,
+.red{
+    width:14px;
+    height:14px;
+    display:inline-block;
+    border-radius:50%;
+    margin-right:10px;
+}
+
+.green{
+    background:#22c55e;
+}
+
+.orange{
+    background:#f59e0b;
+}
+
+.red{
+    background:#ef4444;
+}
+
+
+
+/* footer */
+footer{
+    text-transform: capitalize;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-align: center;
+    padding: 5px 0px;
+}

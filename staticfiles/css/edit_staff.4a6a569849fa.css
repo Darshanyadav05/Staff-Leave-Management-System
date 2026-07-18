@@ -1,0 +1,87 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: rgb(237,237,246);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.parent{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.child{
+    width: 380px;
+    background: #fff;
+    border-radius: 12px;
+    padding: 35px 30px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.12);
+}
+
+.child h2{
+    text-align: center;
+    margin-bottom: 30px;
+    color: #1f2937;
+    text-transform: capitalize;
+    font-size: 28px;
+}
+
+form{
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+label{
+    font-size: 15px;
+    font-weight: 600;
+    color: #374151;
+    text-transform: capitalize;
+}
+
+input{
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+input:focus{
+    outline: none;
+    border-color: #2563eb;
+}
+
+
+
+button{
+    margin-top: 10px;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover{
+    background: #1d4ed8;
+}
+
+a{
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    padding-top: 20px;
+}

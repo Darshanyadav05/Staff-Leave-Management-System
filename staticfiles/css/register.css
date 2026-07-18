@@ -1,0 +1,114 @@
+*{
+    padding: 0%;
+    margin: 0%;
+}
+
+body{
+    background-image: url('../image/login.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    height: 100vh;
+}
+
+form{
+    display: flex;
+    flex-direction: column;
+    width: 500px;
+    gap: 40px;
+}
+
+.child{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding-left: 800px;
+    padding-top: 50px;
+   
+}
+
+div{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+input{
+    border: none;
+    border-bottom: 2px solid skyblue;
+    padding: 5px 10px;
+    font-size: 20px;
+    text-transform: capitalize;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+input:focus{
+    outline: none;
+    box-shadow: none;
+}
+
+label{
+    font-size: 30px;
+    text-transform: capitalize;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+button{
+    border-radius: 10px;
+    padding: 5px 10px;
+    font-size: 30px;
+    text-transform: capitalize;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    border-color: skyblue;
+    background-color: #15568f;
+    color: white;
+}
+
+
+
+
+h2{
+    font-size: 50px;
+    text-transform: capitalize;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    padding-bottom: 46px;
+}
+
+p{
+    text-transform: capitalize;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-size: 18px;
+    text-align: center;
+}
+
+a{
+    text-decoration: none;
+}
+
+
+/* select{
+    padding: 10px 20px;
+    border: 2px solid skyblue;
+
+}
+
+option{
+    font-size: 16px;
+    text-transform: capitalize;
+    text-align: center;
+} */
+
+
+
+select{
+    padding: 10px;
+    border: 2px solid skyblue;
+    border-radius: 5px;
+    font-size: 16px;
+    text-transform: capitalize;
+    text-align: center;
+    cursor: pointer;
+}
+
